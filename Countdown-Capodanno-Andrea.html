@@ -1,0 +1,17 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Countdown Capodanno 🎆</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 20%,#27306e,#070818 65%);color:#fff;font-family:system-ui,sans-serif;text-align:center}canvas{position:fixed;inset:0}.box{position:relative;z-index:2;padding:28px 18px}h1{font-size:clamp(30px,9vw,54px);margin:8px 0}.sub{opacity:.9;font-size:18px}.time{display:flex;gap:10px;justify-content:center;margin:26px auto;max-width:560px}.t{flex:1;background:#ffffff18;border:1px solid #ffffff33;border-radius:18px;padding:14px 4px;backdrop-filter:blur(6px)}.n{font-size:clamp(28px,9vw,48px);font-weight:900}.l{font-size:13px;opacity:.85}button{font-size:22px;font-weight:900;border:0;border-radius:999px;padding:18px 28px;background:linear-gradient(90deg,#ffd43b,#ff6b9d);color:#24102b;box-shadow:0 10px 30px #0008}button:active{transform:scale(.96)}#score{font-size:22px;font-weight:800;margin-top:18px}.fox{font-size:54px}</style></head>
+<body><canvas id="c"></canvas><main class="box"><div class="fox">🦊🎆</div><h1>Countdown Capodanno</h1><div class="sub">Andrea, manca poco al <b>2027</b> ✨</div>
+<div class="time"><div class="t"><div class="n" id="d">-</div><div class="l">GIORNI</div></div><div class="t"><div class="n" id="h">-</div><div class="l">ORE</div></div><div class="t"><div class="n" id="m">-</div><div class="l">MINUTI</div></div><div class="t"><div class="n" id="s">-</div><div class="l">SECONDI</div></div></div>
+<button id="boom">🎆 LANCIA FUOCHI</button><div id="score">Fuochi lanciati: 0</div><p>Tocca anche il cielo per farli esplodere dove vuoi 👆</p></main>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,parts=[],score=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+const colors=['#ffd43b','#ff6b9d','#4dd7ff','#9dff57','#c77dff','#fff'];
+function boom(px,py){score++;document.getElementById('score').textContent='Fuochi lanciati: '+score;const col=colors[Math.floor(Math.random()*colors.length)];for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*5;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60+Math.random()*40,col})}}
+document.getElementById('boom').onclick=e=>{e.stopPropagation();boom(W*(.2+Math.random()*.6),H*(.15+Math.random()*.4))};
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON')boom(e.clientX,e.clientY)});
+(function loop(){x.fillStyle='rgba(7,8,24,.18)';x.fillRect(0,0,W,H);parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life--;x.globalAlpha=Math.max(p.life/90,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(loop)})();
+const target=new Date('2027-01-01T00:00:00+01:00');
+function tick(){let diff=Math.max(0,target-new Date());const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;for(const [id,v] of [['d',d],['h',h],['m',m],['s',s]])document.getElementById(id).textContent=String(v).padStart(2,'0');if(diff===0)document.querySelector('h1').textContent='BUON 2027 ANDREA 🎉'}
+tick();setInterval(tick,1000);setTimeout(()=>boom(W/2,H/3),500);
+</script></body></html>
